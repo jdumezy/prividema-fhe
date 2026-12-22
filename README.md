@@ -71,17 +71,15 @@ The library is to be divided in the following layers:
 - Backend : will contain an abstraction layer over the underlying library or hardware that is used for heavy optimisation.
   At present only spqlios is supported
 - Common: Utility code, functions that belong to no particular scheme/problem/FHE concept.
--Core: Where the code for basic mathematical constructs will go
+- Core: Where the code for basic mathematical constructs will go
   - GLWE: functions and code for GLWE operations
-  - GGSW: functions and code for GGSW and (related) GLWEGadget opeartions
+  - GGSW: functions and code for GGSW and (related) GLWEGadget operations
 - Schemes: The different FHE schemes that can be implemented using the above problems
   
 Its implementation in C allows for close-to-the metal optimisations
 and maximum portability, due to the spread of C toolchains as well
 as ability to call C functions (via an FFI) from most other programming languages.
-Additionally, the library is structured in different layers that can be imported
-independently, providing the developer a choice on the level of abstraction
-that their application requires.
+The library is structured in layers, each with its own headers, providing the developer a choice on the level of abstraction that their application requires. `pvda/pvda.h` includes them all.
 
 ![Block representation of the library's layers](docs/images/block.svg)
 
@@ -93,12 +91,14 @@ To ensure adequate security levels, parameter selection should be performed care
 
 ## Building
 
-Instructions for building the library can be found in [BUILDING.md](BUILDING.md).
+Instructions for building the library and using it in another project can be found in [BUILDING.md](BUILDING.md).
+
+Development rules (architecture, naming, memory, errors, tests) are in [docs/GUIDELINES.md](docs/GUIDELINES.md).
 
 ## Testing and benchmarks
 
 The library currently contains both a test suite and some benchmarks.
-The tests are implemented using the Criterion C framework and most of them have parametrized problem parameters (N, K, etc.).
+The tests use a small harness included in the repository (`tests/harness/`). Most of them run over several problem parameter sets (N, K, etc.).
 The benchmarks require a relatively modern C++ compiler as they use Google's benchmark library.
 
 The instructions can also be found in [BUILDING.md](BUILDING.md).
